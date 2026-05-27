@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Client Side</p>
+          <h1>RAG Lab</h1>
+          <p class="lede">
+            Ask questions against the local documents index. The UI talks to <code>/ask</code> and
+            renders the answer plus source chunks.
+          </p>
+        </div>
+        <div class="status-card">
+          <span class="dot"></span>
+          <div>
+            <strong>Server</strong>
+            <p id="healthText">Checking...</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="document-picker">
+          <label for="documentInput">Upload document</label>
+          <input id="documentInput" type="file" accept=".txt,.md,.markdown" />
+          <p class="muted small" id="documentStatus">No document uploaded yet.</p>
+        </div>
+        <form id="askForm" class="ask-form">
+          <label for="question">Question</label>
+          <textarea id="question" rows="4" placeholder="What does this app do?"></textarea>
+          <div class="actions">
+            <button type="submit">Ask</button>
+            <button type="button" id="sampleBtn" class="secondary">Load sample</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="grid">
+        <article class="panel answer-panel">
+          <h2>Answer</h2>
+          <p id="queryMeta" class="muted small query-meta">Query Type: -</p>
+          <div id="answer" class="content muted">Your answer will appear here.</div>
+        </article>
+
+        <article class="panel sources-panel">
+          <h2>Sources</h2>
+          <div id="sources" class="sources"></div>
+        </article>
+      </section>
+    </main>
+
+    <template id="sourceTemplate">
+      <article class="source">
+        <div class="source-top">
+          <strong class="source-title"></strong>
+          <span class="source-score"></span>
+        </div>
+        <p class="source-meta"></p>
+        <pre class="source-text"></pre>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js?v=5"></script>
+  </body>
+</html>
